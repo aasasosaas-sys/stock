@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ギリ活</title>
+  <meta name="description" content="バス・地下鉄の発車時刻から逆算する朝活タイマー">
+  <meta name="theme-color" content="#ff7a59">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ギリ活">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="icons/icon.svg" alt="" class="topbar-icon">
+    <div class="topbar-title">
+      <strong>ギリ活</strong>
+      <span id="clock">--:--:--</span>
+    </div>
+    <span id="mode-badge" class="badge"></span>
+  </header>
+
+  <main>
+    <!-- ===== 今日 ===== -->
+    <section id="view-today" class="view active" aria-labelledby="tab-today"></section>
+
+    <!-- ===== 時刻表 ===== -->
+    <section id="view-timetable" class="view" aria-labelledby="tab-timetable">
+      <h2>時刻表</h2>
+      <p class="hint">バス・地下鉄の発車時刻を登録します。「7:05, 7:20」のように並べるか、時刻表のように「7: 05 20 35」と1時間ずつ書けます。</p>
+      <div id="routes"></div>
+      <button class="btn ghost wide" id="add-route">＋ 路線を追加</button>
+
+      <h3>いつも乗る便</h3>
+      <p class="hint">曜日で自動的に切り替わります（祝日は判定しません。祝日は「今日」画面で便を変えてください）。</p>
+      <label class="field">平日
+        <select id="target-weekday"></select>
+      </label>
+      <label class="field">土日
+        <select id="target-holiday"></select>
+      </label>
+    </section>
+
+    <!-- ===== タスク ===== -->
+    <section id="view-tasks" class="view" aria-labelledby="tab-tasks">
+      <h2>朝のタスク</h2>
+      <div class="row2">
+        <label class="field">起床時刻
+          <input type="time" id="wake-time">
+        </label>
+        <label class="field">出発前の余裕（分）
+          <input type="number" id="buffer" min="0" max="30" inputmode="numeric">
+        </label>
+      </div>
+      <div id="plan-summary" class="card summary"></div>
+
+      <div class="star-help card">
+        <strong>★＝圧縮されやすさ</strong>
+        <p>遅れたら、★3 → ★2 → ★1 の順に時間を削ります。★なしは削りません。<br>
+        各タスクは「最低」より短くしません（空欄なら ★3は30%、★2は50%、★1は75%まで）。</p>
+      </div>
+      <ol id="task-list" class="task-edit-list"></ol>
+      <button class="btn ghost wide" id="add-task">＋ タスクを追加</button>
+    </section>
+
+    <!-- ===== 設定 ===== -->
+    <section id="view-settings" class="view" aria-labelledby="tab-settings">
+      <h2>通知とアプリ</h2>
+      <div id="notify-box" class="card"></div>
+
+      <h3>アラーム</h3>
+      <label class="switch-row"><input type="checkbox" id="alarm-sound"> 起床時刻に音を鳴らす（おやすみモード中）</label>
+      <label class="switch-row"><input type="checkbox" id="vibrate"> バイブレーション（対応端末のみ）</label>
+
+      <h3>データ</h3>
+      <button class="btn ghost" id="reset-run">今朝の記録をリセット</button>
+      <button class="btn danger" id="reset-all">すべて初期化</button>
+      <p class="hint small">データはこの端末のブラウザ内だけに保存されます。</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist">
+    <button role="tab" id="tab-today" data-view="today" class="active"><span>⏱</span>今日</button>
+    <button role="tab" id="tab-timetable" data-view="timetable"><span>🚌</span>時刻表</button>
+    <button role="tab" id="tab-tasks" data-view="tasks"><span>✅</span>タスク</button>
+    <button role="tab" id="tab-settings" data-view="settings"><span>🔔</span>通知</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="sleep-overlay" class="sleep-overlay" hidden>
+    <div class="sleep-clock" id="sleep-clock">--:--</div>
+    <div class="sleep-sub" id="sleep-sub"></div>
+    <button class="btn big" id="sleep-awake" hidden>起きた！スタート</button>
+    <button class="btn ghost" id="sleep-exit">おやすみモードを終了</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
