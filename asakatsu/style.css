@@ -196,3 +196,13 @@ h3 { font-size: 16px; margin: 22px 0 6px; }
 .sleep-overlay .btn.ghost { background: #1a1614; color: #8a7a70; }
 
 .empty { text-align: center; padding: 30px 10px; color: var(--muted); }
+
+/* ---------- スクショ取り込み ---------- */
+.import-card .steps { margin: 8px 0; padding-left: 22px; font-size: 14px; }
+.import-card .steps li { margin: 6px 0; }
+.import-box {
+  width: 100%; min-height: 84px; resize: vertical; border-radius: 10px; padding: 10px;
+  background: var(--bg); border: 1.5px dashed var(--accent); color: var(--text);
+}
+#import-msg.ok { color: var(--ok); }
+#import-msg.bad { color: var(--bad); }

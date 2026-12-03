@@ -1,5 +1,5 @@
 // ギリ活 service worker: オフライン用キャッシュと通知クリック処理
-const CACHE = 'girikatsu-v1';
+const CACHE = 'girikatsu-v2';
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',

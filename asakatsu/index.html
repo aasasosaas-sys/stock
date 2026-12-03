@@ -34,6 +34,17 @@
     <section id="view-timetable" class="view" aria-labelledby="tab-timetable">
       <h2>時刻表</h2>
       <p class="hint">バス・地下鉄の発車時刻を登録します。「7:05, 7:20」のように並べるか、時刻表のように「7: 05 20 35」と1時間ずつ書けます。</p>
+
+      <div class="card import-card">
+        <strong>📷 スクショから自動登録</strong>
+        <ol class="steps">
+          <li><button class="btn small" id="copy-prompt">指示文をコピー</button></li>
+          <li>AIアプリ（ChatGPT・Claude など）に指示文を貼り付けて、<b>時刻表のスクショ</b>を添付して送信</li>
+          <li>AIの返答をまるごとコピーして、下に貼り付け → 自動で保存</li>
+        </ol>
+        <textarea id="import-box" class="import-box" placeholder="ここにAIの返答を貼り付け"></textarea>
+        <div id="import-msg" class="hint small"></div>
+      </div>
       <div id="routes"></div>
       <button class="btn ghost wide" id="add-route">＋ 路線を追加</button>
 

@@ -802,6 +802,115 @@ for (const dt of ['weekday', 'holiday']) {
   });
 }
 
+// スクショ取り込み（AIに読み取らせた結果を貼り付け）
+const IMPORT_PROMPT = `添付した時刻表の画像から、バス・地下鉄の発車時刻を読み取ってください。
+次のJSON形式だけを、コードブロックで出力してください。説明文は不要です。
+
+{"routes":[{"name":"路線名と行き先（例：市営バス12系統 駅前行き）","type":"bus","weekday":["6:50","7:05"],"holiday":["7:10"]}]}
+
+ルール：
+- type はバスなら "bus"、地下鉄・電車なら "subway"
+- 時刻は24時間表記の "H:MM"（例 "7:05"、"13:40"）
+- 平日ダイヤは weekday、土休日ダイヤは holiday。土曜と日祝が分かれている場合は日祝を holiday に
+- 画像にないダイヤは空配列 []
+- 路線や行き先が複数あれば routes に分けて入れる
+- 読み取れない時刻は推測せずに省略する`;
+
+function extractJSON(text) {
+  const t = String(text || '').trim();
+  const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const body = fence ? fence[1] : t;
+  const start = body.search(/[\[{]/);
+  if (start < 0) return null;
+  const end = Math.max(body.lastIndexOf('}'), body.lastIndexOf(']'));
+  try { return JSON.parse(body.slice(start, end + 1).replace(/[“”]/g, '"')); } catch { return null; }
+}
+
+function toTimetableText(v) {
+  const list = Array.isArray(v) ? v.join('\n') : String(v || '');
+  const mins = parseTimes(list.replace(/,/g, '\n'));
+  const byHour = new Map();
+  for (const m of mins) {
+    const h = Math.floor(m / 60);
+    if (!byHour.has(h)) byHour.set(h, []);
+    byHour.get(h).push(String(m % 60).padStart(2, '0'));
+  }
+  return [...byHour].map(([h, ms]) => `${h}: ${ms.join(' ')}`).join('\n');
+}
+
+function importRoutes(text) {
+  const data = extractJSON(text);
+  const routes = data && (Array.isArray(data) ? data : data.routes || (data.weekday || data.holiday ? [data] : null));
+  if (!Array.isArray(routes) || !routes.length) return null;
+  // 未編集のサンプル路線は、最初の取り込みで置き換える
+  const sample = defaults().routes;
+  const isSample = (x) => sample.some((d) => d.id === x.id && d.name === x.name && d.weekday === x.weekday && d.holiday === x.holiday);
+  const valid = routes.filter((r) => parseTimes(toTimetableText(r.weekday)).length + parseTimes(toTimetableText(r.holiday)).length);
+  if (valid.length) S.routes = S.routes.filter((x) => !isSample(x));
+  let count = 0, added = 0, updated = 0;
+  for (const r of routes) {
+    const weekday = toTimetableText(r.weekday), holiday = toTimetableText(r.holiday);
+    const n = parseTimes(weekday).length + parseTimes(holiday).length;
+    if (!n) continue;
+    const type = /subway|地下鉄|電車|train|metro/i.test(r.type || '') ? 'subway' : 'bus';
+    const name = String(r.name || (type === 'bus' ? 'バス' : '地下鉄')).trim();
+    const existing = S.routes.find((x) => x.name.trim() === name);
+    if (existing) {
+      Object.assign(existing, { type, weekday, holiday });
+      updated++;
+    } else {
+      S.routes.push({ id: uid(), name, type, walk: type === 'bus' ? 5 : 10, weekday, holiday });
+      added++;
+    }
+    count += n;
+  }
+  if (!added && !updated) return null;
+  persist();
+  return { added, updated, count };
+}
+
+function tryImport() {
+  const box = $('#import-box'), msg = $('#import-msg');
+  if (!box.value.trim()) { msg.textContent = ''; msg.className = 'hint small'; return; }
+  const res = importRoutes(box.value);
+  if (!res) {
+    msg.textContent = '時刻を読み取れませんでした。AIの返答（{"routes": ...} の部分）をまるごと貼り付けてください。';
+    msg.className = 'hint small bad';
+    return;
+  }
+  box.value = '';
+  renderTimetable();
+  const m = $('#import-msg');
+  m.textContent = `✅ 保存しました：${res.added ? `${res.added}路線を追加` : ''}${res.added && res.updated ? '、' : ''}${res.updated ? `${res.updated}路線を更新` : ''}（${res.count}本）。徒歩時間を確認してください。`;
+  m.className = 'hint small ok';
+  toast('時刻表を保存しました');
+}
+
+let importTimer;
+$('#import-box').addEventListener('paste', (e) => {
+  if (e.clipboardData && [...e.clipboardData.items].some((i) => i.type.startsWith('image/')) && !e.clipboardData.getData('text')) {
+    e.preventDefault();
+    const msg = $('#import-msg');
+    msg.textContent = '画像はAIアプリのほうに貼り付けてください。ここにはAIの返答（文字）を貼り付けます。';
+    msg.className = 'hint small bad';
+    return;
+  }
+  setTimeout(tryImport, 0);
+});
+$('#import-box').addEventListener('input', () => { clearTimeout(importTimer); importTimer = setTimeout(tryImport, 800); });
+$('#copy-prompt').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(IMPORT_PROMPT);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = IMPORT_PROMPT; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch { /* ignore */ }
+    ta.remove();
+  }
+  toast('指示文をコピーしました。AIアプリに貼り付けて、時刻表のスクショを添付してください');
+});
+
 // タスク編集
 $('#task-list').addEventListener('input', (e) => {
   const li = e.target.closest('li');
