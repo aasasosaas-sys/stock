@@ -473,7 +473,7 @@ function statusHTML(pairs) {
 
 function alertHTML(sch, now) {
   if (sch.deficit <= 0) {
-    return `<div class="alert ok"><strong>予定どおり</strong>余裕 ${fmtDur(sch.slack)}。このペースならそのまま間に合います。</div>`;
+    return `<div class="alert ok"><strong>間に合う</strong>余裕 ${fmtDur(sch.slack)}。このペースなら発車に間に合います。</div>`;
   }
   const cut = sch.items.filter((i) => i.rem - i.alloc > 15000);
   const list = cut.map((i) => `「${esc(i.t.name)}」${fmtDur(i.d)}→${fmtDur(i.e + i.alloc)}`).join('、');
