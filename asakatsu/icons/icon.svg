@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- ギリ活 アイコン: 「アプリの圧縮タイマーを見つめたまま、発車したバスを追いかける人」 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a59"/>
+      <stop offset="0.65" stop-color="#ffc46b"/>
+      <stop offset="1" stop-color="#ffe29a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 空と朝日 -->
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="420" cy="120" r="62" fill="#fff4c2" opacity="0.9"/>
+  <circle cx="420" cy="120" r="88" fill="#fff4c2" opacity="0.25"/>
+
+  <!-- 道路 -->
+  <rect y="418" width="512" height="94" fill="#3d4256"/>
+  <g stroke="#f4f1e6" stroke-width="8" stroke-linecap="round">
+    <line x1="10" y1="468" x2="60" y2="468"/>
+    <line x1="120" y1="468" x2="170" y2="468"/>
+    <line x1="230" y1="468" x2="280" y2="468"/>
+    <line x1="340" y1="468" x2="390" y2="468"/>
+    <line x1="450" y1="468" x2="500" y2="468"/>
+  </g>
+
+  <!-- 走り去るバス（右端で見切れる） -->
+  <g stroke="#1d2233" stroke-width="7" stroke-linejoin="round">
+    <rect x="338" y="268" width="210" height="146" rx="22" fill="#2f7de1"/>
+    <rect x="352" y="284" width="60" height="58" rx="8" fill="#bfe3ff"/>
+    <rect x="424" y="284" width="60" height="58" rx="8" fill="#bfe3ff"/>
+    <rect x="496" y="284" width="60" height="58" rx="8" fill="#bfe3ff"/>
+    <rect x="338" y="362" width="210" height="14" fill="#ffd23f" stroke-width="0"/>
+    <circle cx="386" cy="416" r="24" fill="#1d2233"/>
+    <circle cx="496" cy="416" r="24" fill="#1d2233"/>
+  </g>
+  <circle cx="386" cy="416" r="9" fill="#9aa3b8"/>
+  <circle cx="496" cy="416" r="9" fill="#9aa3b8"/>
+  <rect x="342" y="384" width="12" height="20" rx="3" fill="#ff3b3b"/>
+  <!-- 排気ガス -->
+  <g fill="#e9e6ee" stroke="#1d2233" stroke-width="5">
+    <circle cx="322" cy="398" r="16"/>
+    <circle cx="298" cy="382" r="11"/>
+    <circle cx="282" cy="364" r="7"/>
+  </g>
+
+  <!-- 走る人（風刺の主役） -->
+  <!-- 後ろ足（靴下のみ） -->
+  <path d="M168 360 L120 392 L84 380" fill="none" stroke="#1d2233" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168 360 L120 392 L84 380" fill="none" stroke="#7fa8d9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="74" cy="378" rx="20" ry="12" fill="#fff" stroke="#1d2233" stroke-width="6"/>
+  <!-- 飛んでいった靴 -->
+  <g transform="rotate(150 46 214)">
+    <path d="M22 208 h40 a14 14 0 0 1 14 14 v6 h-54 z" fill="#2b2b2b" stroke="#1d2233" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <path d="M30 262 q-10 -20 -4 -36 M50 262 q-6 -16 0 -30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <!-- 前足（パジャマ＋革靴） -->
+  <path d="M186 362 L232 384 L238 420" fill="none" stroke="#1d2233" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M186 362 L232 384 L238 420" fill="none" stroke="#7fa8d9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 412 h34 a14 14 0 0 1 14 14 v4 h-48 z" fill="#2b2b2b" stroke="#1d2233" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- 胴体（パジャマ） -->
+  <path d="M146 262 Q176 248 206 262 L214 362 Q178 376 142 362 Z" fill="#a9c8ee" stroke="#1d2233" stroke-width="7" stroke-linejoin="round"/>
+  <g stroke="#7fa8d9" stroke-width="7">
+    <line x1="166" y1="262" x2="164" y2="368"/>
+    <line x1="190" y1="260" x2="194" y2="368"/>
+  </g>
+  <!-- 肩にはね上がったネクタイ -->
+  <path d="M178 266 C150 250 120 236 96 248 L110 262 C132 256 152 262 176 276 Z" fill="#e63946" stroke="#1d2233" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- 後ろの腕（歯ブラシ） -->
+  <path d="M152 280 L118 310 L96 296" fill="none" stroke="#1d2233" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 280 L118 310 L96 296" fill="none" stroke="#a9c8ee" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-60 90 292)">
+    <rect x="62" y="286" width="52" height="11" rx="5" fill="#3fc1a5" stroke="#1d2233" stroke-width="4"/>
+    <rect x="62" y="276" width="14" height="11" fill="#fff" stroke="#1d2233" stroke-width="4"/>
+  </g>
+  <circle cx="92" cy="292" r="14" fill="#ffd9b3" stroke="#1d2233" stroke-width="6"/>
+
+  <!-- 頭（でかい） -->
+  <!-- 寝ぐせ -->
+  <path d="M96 150 L84 96 L122 122 L126 70 L154 110 L176 58 L192 106 L226 70 L226 118 L262 100 L248 146 Z" fill="#2b2233" stroke="#1d2233" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="178" cy="178" r="88" fill="#ffd9b3" stroke="#1d2233" stroke-width="7"/>
+  <path d="M96 150 Q120 104 178 100 Q236 100 262 146 Q232 128 200 132 L190 116 L178 134 Q140 126 96 150 Z" fill="#2b2233"/>
+  <!-- 目：スマホに釘付け -->
+  <ellipse cx="170" cy="170" rx="22" ry="25" fill="#fff" stroke="#1d2233" stroke-width="5"/>
+  <ellipse cx="222" cy="168" rx="20" ry="24" fill="#fff" stroke="#1d2233" stroke-width="5"/>
+  <circle cx="180" cy="182" r="7" fill="#1d2233"/>
+  <circle cx="230" cy="180" r="7" fill="#1d2233"/>
+  <!-- 寝不足のクマ -->
+  <path d="M150 200 Q170 212 190 200" fill="none" stroke="#9b6fb5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M204 198 Q222 210 240 198" fill="none" stroke="#9b6fb5" stroke-width="5" stroke-linecap="round"/>
+  <!-- 汗 -->
+  <path d="M96 196 q-14 18 0 26 q14 -8 0 -26 z" fill="#5bc0ff" stroke="#1d2233" stroke-width="4"/>
+  <path d="M70 160 q-12 15 0 22 q12 -7 0 -22 z" fill="#5bc0ff" stroke="#1d2233" stroke-width="4"/>
+  <path d="M110 120 q-10 12 0 18 q10 -6 0 -18 z" fill="#5bc0ff" stroke="#1d2233" stroke-width="4"/>
+  <!-- くわえトースト -->
+  <g transform="rotate(14 232 236)">
+    <rect x="206" y="214" width="58" height="50" rx="12" fill="#f2b766" stroke="#1d2233" stroke-width="6"/>
+    <rect x="216" y="224" width="38" height="30" rx="7" fill="#ffe3a8"/>
+    <circle cx="264" cy="240" r="11" fill="url(#sky)" stroke="none"/>
+  </g>
+
+  <!-- 前の腕＋スマホ（ここがオチ） -->
+  <path d="M200 280 L252 300 L292 262" fill="none" stroke="#1d2233" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 280 L252 300 L292 262" fill="none" stroke="#a9c8ee" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(16 312 232)">
+    <rect x="272" y="168" width="82" height="134" rx="14" fill="#1d2233"/>
+    <rect x="280" y="180" width="66" height="108" rx="7" fill="#fff"/>
+    <circle cx="313" cy="226" r="24" fill="none" stroke="#ffd3d3" stroke-width="9"/>
+    <path d="M313 202 A24 24 0 1 1 290 232" fill="none" stroke="#e63946" stroke-width="9" stroke-linecap="round"/>
+    <text x="313" y="234" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#e63946" text-anchor="middle">-3</text>
+    <g fill="#ffb400">
+      <path d="M292 270 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z"/>
+      <path d="M313 270 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z"/>
+      <path d="M334 270 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z"/>
+    </g>
+  </g>
+  <circle cx="290" cy="266" r="15" fill="#ffd9b3" stroke="#1d2233" stroke-width="6"/>
+
+  <!-- スピード線 -->
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <line x1="30" y1="420" x2="60" y2="420"/>
+  </g>
+</svg>
