@@ -1,9 +1,9 @@
 // ギリ活 service worker: オフライン用キャッシュと通知クリック処理
-const CACHE = 'girikatsu-v2';
+const CACHE = 'girikatsu-v4';
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-64.png', './icons/icon.svg'
+  './icons/apple-touch-icon.png', './icons/favicon-64.png', './icons/icon.svg', './vendor/supabase.js'
 ];
 
 self.addEventListener('install', (e) => {
@@ -20,6 +20,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== self.location.origin) return; // Supabase などの外部通信はキャッシュしない
   e.respondWith(
     fetch(e.request)
       .then((res) => {
